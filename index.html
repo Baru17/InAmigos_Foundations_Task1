@@ -1,0 +1,893 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InAmigos Foundation | Uniting Minds for Change</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #060914;
+      --surface: rgba(255,255,255,0.08);
+      --surface-strong: rgba(255,255,255,0.12);
+      --text: #f8fafc;
+      --text-muted: #b8c4d1;
+      --accent: #6b82ff;
+      --accent-alt: #62d2a2;
+      --shadow: 0 30px 90px rgba(0,0,0,0.22);
+      --radius: 24px;
+      --transition: 0.4s ease;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(102,126,234,0.22), transparent 22%),
+                  radial-gradient(circle at 20% 20%, rgba(98,210,162,0.18), transparent 14%),
+                  linear-gradient(180deg, #07111f 0%, #050810 100%);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      backdrop-filter: blur(18px);
+      background: rgba(5,9,20,0.78);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.06em; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent-alt); }
+    .nav-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-toggle span,
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 999px;
+      position: relative;
+      transition: transform var(--transition);
+    }
+    .nav-toggle span::before,
+    .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+    .nav-toggle span::before { top: -7px; }
+    .nav-toggle span::after { top: 7px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--text-muted); text-decoration: none; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(107,130,255,0.2);
+      text-decoration: none;
+      transition: transform var(--transition);
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 4rem 1rem 5rem;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(4,18,43,0.84), rgba(3,8,20,0.88) 60%),
+                  url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI3MDAiIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgZmlsbD0ibm9uZSIgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI2dyYWRpZW50KSIvPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzMDkyYTZmIi8+PHN0b3Agb2Zmc2V0PSI4MCUiIHN0b3AtY29sb3I9IiMzNDZiY2YiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMTAwIDM1MGMxNTAsLTUwIDE1MCwtMTUwIDMwMCwtMTUwIDIwMCwwIDI1MCwxMzAgNDAwLDE0MCAyMDAsMjAgMzUwLC0xNDAgNTUwLC0xMzAgMTQwLDcwIDY1MCwyODAgODUwLDUzMCIgc3Ryb2tlPSJub25lIiBmaWxsPSIjMjE0MzUwIiBvcGFjaXR5PSIwLjUiLz48L3N2Zz4=') center/cover no-repeat;
+      opacity: 0.95;
+    }
+    .hero .hero-content {
+      position: relative;
+      max-width: 980px;
+      width: 100%;
+      display: grid;
+      gap: 2.2rem;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 1rem;
+    }
+    .hero p.lead {
+      max-width: 720px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform var(--transition), background var(--transition), border var(--transition);
+    }
+    .hero-actions .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: #fff;
+      box-shadow: 0 22px 50px rgba(107,130,255,0.24);
+    }
+    .hero-actions .secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .hero-actions a:hover { transform: translateY(-3px); }
+    .scroll-indicator {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .scroll-indicator .mouse {
+      width: 28px;
+      height: 48px;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .scroll-indicator .wheel {
+      width: 5px;
+      height: 8px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 999px;
+      animation: scroll 1.6s infinite;
+    }
+    @keyframes scroll { 0% { transform: translateY(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+    .page-section {
+      position: relative;
+      padding: 6rem 1rem;
+      overflow: hidden;
+    }
+    .page-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(98,210,162,0.14), transparent 20%),
+                  radial-gradient(circle at bottom right, rgba(107,130,255,0.16), transparent 18%);
+      pointer-events: none;
+    }
+    .section-inner {
+      position: relative;
+      margin: 0 auto;
+      max-width: 1160px;
+      display: grid;
+      gap: 1.8rem;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .section-title span {
+      font-size: 0.95rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-alt);
+    }
+    .section-title h2 {
+      font-size: clamp(2rem, 2.7vw, 3.4rem);
+      max-width: 760px;
+      line-height: 1.05;
+    }
+    .section-copy { color: var(--text-muted); max-width: 760px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .about-panel {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.05);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1.5rem;
+    }
+    .about-panel h3 { font-size: 1.5rem; }
+    .about-panel p { color: var(--text-muted); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .value-box {
+      padding: 1.25rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform var(--transition), background var(--transition);
+    }
+    .value-box:hover { transform: translateY(-6px); background: rgba(255,255,255,0.1); }
+    .value-box strong { display: block; margin-bottom: 0.5rem; color: #fff; }
+    .about-image {
+      position: relative;
+      min-height: 420px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(98,210,162,0.18), rgba(107,130,255,0.18));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 30px 80px rgba(0,0,0,0.2);
+    }
+    .about-image::after {
+      content: "Education. Compassion. Growth.";
+      position: absolute;
+      bottom: 1.6rem;
+      left: 1.6rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      max-width: 240px;
+    }
+    .about-visual {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 18%),
+                  radial-gradient(circle at 85% 15%, rgba(107,130,255,0.16), transparent 16%),
+                  url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQzMCIgdmlld0JveD0iMCAwIDYwMCA0MzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MzAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMTIwLDI3MEgxMjBWMjYwQzEyMCwyMDAgMjAwLDEyMCAzMDAsMTIwQzQwMCwxMjAgNDgwLDIwMCA0ODAsMjYwVjI3MEgzNDBWMTQwSDE0MFYyNzBaIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjIxIi8+PC9zdmc+');
+      mix-blend-mode: screen;
+    }
+    .feature-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .feature-card {
+      padding: 1.5rem;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.16);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(107,130,255,0.35);
+    }
+    .feature-card strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(107,130,255,0.14);
+      margin-bottom: 1rem;
+      font-size: 1.15rem;
+    }
+    .feature-card h4 { margin-bottom: 0.75rem; font-size: 1.1rem; }
+    .feature-card p { color: var(--text-muted); }
+    .feature-card button {
+      margin-top: 1rem;
+      padding: 0.95rem 1.25rem;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .feature-card button:hover {
+      background: linear-gradient(135deg, rgba(107,130,255,0.22), rgba(98,210,162,0.22));
+      transform: translateY(-2px);
+    }
+    .initiative-grid, .impact-grid, .story-grid, .gallery-grid, .reason-grid { display: grid; gap: 1.5rem; }
+    .initiative-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .impact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; }
+    .reason-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .initiative-card, .impact-card, .story-card, .gallery-item, .reason-card, .cta-block {
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .initiative-card:hover, .impact-card:hover, .story-card:hover, .reason-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(107,130,255,0.28);
+      background: rgba(255,255,255,0.1);
+    }
+    .initiative-card { padding: 2rem; backdrop-filter: blur(18px); }
+    .initiative-card .icon, .reason-card .icon, .impact-card .icon, .story-author .photo {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(107,130,255,0.16);
+      font-size: 1.5rem;
+    }
+    .initiative-card h3, .reason-card h4, .story-author strong { margin-bottom: 0.75rem; }
+    .initiative-card p, .story-card blockquote, .reason-card p, .impact-card p { color: var(--text-muted); }
+    .initiative-card a, .reason-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .impact-card { padding: 2rem; background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); }
+    .impact-card .impact-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      color: var(--accent-alt);
+    }
+    .impact-card strong { display: block; font-size: 2.75rem; line-height: 1; margin-bottom: 0.5rem; }
+    .story-card { padding: 2rem; }
+    .story-card blockquote { margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.8; }
+    .story-author { display: flex; align-items: center; gap: 1rem; }
+    .story-author div strong { display: block; font-size: 1rem; color: #fff; }
+    .gallery-item { position: relative; overflow: hidden; }
+    .gallery-shape {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.94) saturate(1.1);
+      transition: transform var(--transition), filter var(--transition);
+    }
+    .gallery-item:hover .gallery-shape { transform: scale(1.04); filter: brightness(1.05) saturate(1.2); }
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.4)); }
+    .gallery-item::before {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 1;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: rgba(2,9,25,0.76);
+      color: #fff;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+    }
+    .cta-block {
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, rgba(98,210,162,0.18), rgba(107,130,255,0.18));
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    .cta-block h2 { font-size: clamp(2.4rem, 4vw, 3.5rem); margin-bottom: 1rem; }
+    .cta-block p { color: var(--text-muted); max-width: 760px; margin: 0 auto 2rem; }
+    .cta-grid { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .cta-grid a {
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      min-width: 150px;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .cta-primary { background: var(--accent); color: #fff; }
+    .cta-secondary { background: rgba(255,255,255,0.12); color: #fff; }
+    .cta-grid a:hover { transform: translateY(-3px); }
+    footer {
+      padding: 3rem 1rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .footer-inner {
+      margin: 0 auto;
+      max-width: 1160px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 2rem;
+    }
+    .footer-brand strong { font-size: 1.1rem; color: #fff; }
+    .footer-links, .footer-contact { display: grid; gap: 0.85rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+    .social-list { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .social-list a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-hashtags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .footer-hashtags span {
+      background: rgba(107,130,255,0.12);
+      color: #dbe8ff;
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    .copyright { margin-top: 2rem; color: rgba(255,255,255,0.55); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+    @media (max-width: 1080px) {
+      .about-grid, .initiative-grid, .impact-grid, .story-grid, .reason-grid, .footer-inner { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 880px) {
+      .navbar .container { padding: 1rem 1.25rem; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(5,9,20,0.96);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 1rem 1.25rem;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.35s ease, opacity 0.35s ease;
+        pointer-events: none;
+      }
+      .nav-links.open { max-height: 420px; opacity: 1; pointer-events: auto; }
+      .nav-links a { padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .nav-cta { width: 100%; justify-content: center; }
+      .hero { padding: 3rem 1rem 4rem; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions a { width: 100%; }
+      .gallery-grid { grid-auto-rows: 180px; }
+    }
+    @media (max-width: 720px) {
+      .navbar .container { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+      .nav-links { padding: 1rem; }
+      .section-inner { gap: 2rem; }
+      .footer-inner { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="#hero" class="brand">InAmigos <span>Foundation</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Open navigation menu">
+        <span></span>
+      </button>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#initiatives">Initiatives</a>
+        <a href="#impact">Impact</a>
+        <a href="#stories">Stories</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#join">Join Us</a>
+      </nav>
+      <a href="#join" class="nav-cta">Get Involved</a>
+    </div>
+  </header>
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="section-title reveal visible">
+        <span>Creating Positive Change Through Collective Action</span>
+        <h1>InAmigos Foundation</h1>
+      </div>
+      <p class="lead reveal reveal-delay-1">
+        We bring communities together to empower children, women, animals, and the environment through education, care, and sustainable teamwork.
+      </p>
+      <div class="hero-actions reveal reveal-delay-2">
+        <a href="#join" class="primary">Join Our Mission</a>
+        <a href="#about" class="secondary">Become a Volunteer</a>
+      </div>
+      <div class="scroll-indicator reveal reveal-delay-3">
+        <div class="mouse"><span class="wheel"></span></div>
+        <span>Scroll to explore</span>
+      </div>
+    </div>
+  </section>
+  <section id="about" class="page-section">
+    <div class="section-inner">
+      <div class="section-title reveal">
+        <span>About InAmigos</span>
+        <h2>Professional support for social development and community empowerment.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-image reveal reveal-delay-1">
+          <div class="about-visual"></div>
+        </div>
+        <div class="about-panel reveal reveal-delay-2">
+          <h3>Our purpose is to create long-term change through compassion and collaboration.</h3>
+          <p>
+            InAmigos Foundation champions equitable access to education, nourishment, healthcare, skill-building, and environmental protection for families across communities.
+          </p>
+          <div class="values-grid">
+            <div class="value-box">
+              <strong>Mission</strong>
+              Inspire every community to lead with empathy, knowledge, and shared resources.
+            </div>
+            <div class="value-box">
+              <strong>Vision</strong>
+              A world where every child, woman, and creature thrives in a supportive neighborhood.
+            </div>
+            <div class="value-box">
+              <strong>Values</strong>
+              Integrity, inclusion, sustainability, and active partnership.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-cards reveal reveal-delay-3">
+        <div class="feature-card">
+          <strong>1</strong>
+          <h4>Community-led Outreach</h4>
+          <p>We collaborate with local leaders and volunteers to build trusted programs that meet urgent social needs.</p>
+          <button>Discover</button>
+        </div>
+        <div class="feature-card">
+          <strong>2</strong>
+          <h4>Inclusive Education</h4>
+          <p>Every child receives nurturing guidance and access to learning resources across our Bachpanshala initiative.</p>
+          <button>Discover</button>
+        </div>
+        <div class="feature-card">
+          <strong>3</strong>
+          <h4>Sustainable Support</h4>
+          <p>We deliver relief and design programs with future-focused sustainability at their core.</p>
+          <button>Discover</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="initiatives" class="page-section">
+    <div class="section-inner">
+      <div class="section-title reveal">
+        <span>Our Key Initiatives</span>
+        <h2>Programs designed to uplift people, protect our environment, and create opportunity.</h2>
+      </div>
+      <div class="initiative-grid">
+        <article class="initiative-card reveal reveal-delay-1">
+          <div class="icon">📚</div>
+          <h3>Bachpanshala</h3>
+          <p>Education for every child through guided lessons, digital kits, and community classrooms.</p>
+          <a href="#">Learn More →</a>
+        </article>
+        <article class="initiative-card reveal reveal-delay-2">
+          <div class="icon">🍛</div>
+          <h3>Seva</h3>
+          <p>Hunger relief and community support with nutritious meals and emergency response teams.</p>
+          <a href="#">Learn More →</a>
+        </article>
+        <article class="initiative-card reveal reveal-delay-3">
+          <div class="icon">🐾</div>
+          <h3>Jeev</h3>
+          <p>Animal welfare campaigns providing rescue, care, and awareness across regions.</p>
+          <a href="#">Learn More →</a>
+        </article>
+        <article class="initiative-card reveal reveal-delay-1">
+          <div class="icon">👩‍🎓</div>
+          <h3>Udaan</h3>
+          <p>Women empowerment programs delivering mentorship, leadership training, and safe spaces.</p>
+          <a href="#">Learn More →</a>
+        </article>
+        <article class="initiative-card reveal reveal-delay-2">
+          <div class="icon">🌿</div>
+          <h3>Prakriti</h3>
+          <p>Environmental sustainability projects focused on tree planting and eco-awareness.</p>
+          <a href="#">Learn More →</a>
+        </article>
+        <article class="initiative-card reveal reveal-delay-3">
+          <div class="icon">💼</div>
+          <h3>Vikas</h3>
+          <p>Youth skill development and internships that prepare young people for meaningful careers.</p>
+          <a href="#">Learn More →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="impact" class="page-section">
+    <div class="section-inner">
+      <div class="section-title reveal">
+        <span>Impact</span>
+        <h2>Measured change through real stories, stronger communities, and growing reach.</h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal reveal-delay-1">
+          <div class="impact-header"><span class="icon">👧</span><span>Children Supported</span></div>
+          <strong data-target="2850">0</strong>
+          <p>Children have access to education and supportive learning environments.</p>
+        </div>
+        <div class="impact-card reveal reveal-delay-2">
+          <div class="impact-header"><span class="icon">🤝</span><span>Volunteers Engaged</span></div>
+          <strong data-target="720">0</strong>
+          <p>Committed volunteers building trust and delivering community programs.</p>
+        </div>
+        <div class="impact-card reveal reveal-delay-3">
+          <div class="impact-header"><span class="icon">🏘️</span><span>Programs Conducted</span></div>
+          <strong data-target="120">0</strong>
+          <p>Community initiatives launched for education, health, and empowerment.</p>
+        </div>
+        <div class="impact-card reveal reveal-delay-1">
+          <div class="impact-header"><span class="icon">🌳</span><span>Trees Planted</span></div>
+          <strong data-target="5300">0</strong>
+          <p>Green spaces regenerated through collective environmental efforts.</p>
+        </div>
+        <div class="impact-card reveal reveal-delay-2">
+          <div class="impact-header"><span class="icon">🌸</span><span>Women Empowered</span></div>
+          <strong data-target="1380">0</strong>
+          <p>Women gaining skills, confidence, and leadership through Udaan.</p>
+        </div>
+        <div class="impact-card reveal reveal-delay-3">
+          <div class="impact-header"><span class="icon">🐶</span><span>Animals Assisted</span></div>
+          <strong data-target="940">0</strong>
+          <p>Animals rescued, cared for, and protected by our Jeev outreach teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="stories" class="page-section">
+    <div class="section-inner">
+      <div class="section-title reveal">
+        <span>Success Stories</span>
+        <h2>Volunteer experiences, beneficiary journeys, and community feedback.</h2>
+      </div>
+      <div class="story-grid">
+        <article class="story-card reveal reveal-delay-1">
+          <blockquote>
+            "Joining InAmigos transformed how I see service. Supporting children in Bachpanshala was one of the most rewarding experiences of my life."
+          </blockquote>
+          <div class="story-author">
+            <div class="photo">A</div>
+            <div><strong>Ananya Patel</strong>Volunteer Leader</div>
+          </div>
+        </article>
+        <article class="story-card reveal reveal-delay-2">
+          <blockquote>
+            "The Udaan program helped me start a small tailoring business and build a support network that believes in my future."
+          </blockquote>
+          <div class="story-author">
+            <div class="photo">M</div>
+            <div><strong>Meera Singh</strong>Program Beneficiary</div>
+          </div>
+        </article>
+        <article class="story-card reveal reveal-delay-3">
+          <blockquote>
+            "Seva meals reached our village during a monsoon crisis, giving families hope and strength when they needed it most."
+          </blockquote>
+          <div class="story-author">
+            <div class="photo">R</div>
+            <div><strong>Rajan Kumar</strong>Community Partner</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="gallery" class="page-section">
+    <div class="section-inner">
+      <div class="section-title reveal">
+        <span>Photo Gallery</span>
+        <h2>Visual stories from education, community outreach, and sustainability programs.</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal reveal-delay-1" data-label="Educational Activities">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(98,210,162,0.48), rgba(45,72,188,0.36)), url('images/image1.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-label="Volunteer Events">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(107,130,255,0.4), rgba(0,0,0,0.3)), url('images/image2.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3" data-label="Food Distribution">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(98,210,162,0.42), rgba(3,5,41,0.28)), url('images/image3.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-label="Environmental Campaigns">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(107,130,255,0.4), rgba(0,0,0,0.25)), url('images/image4.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-label="Women Empowerment">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(98,210,162,0.4), rgba(3,8,20,0.28)), url('images/image5.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3" data-label="Internship Activities">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(107,130,255,0.4), rgba(0,0,0,0.32)), url('images/image6.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-label="Community Outreach">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(98,210,162,0.48), rgba(45,72,188,0.36)), url('images/image7.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-label="Environmental Action">
+          <div class="gallery-shape" style="background-image: linear-gradient(135deg, rgba(107,130,255,0.4), rgba(0,0,0,0.3)), url('images/image8.png');"></div>
+          <div class="gallery-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="join" class="page-section">
+    <div class="section-inner">
+      <div class="section-title reveal">
+        <span>Why Join Us?</span>
+        <h2>Support a movement that creates meaningful social impact and personal growth.</h2>
+      </div>
+      <div class="reason-grid">
+        <article class="reason-card reveal reveal-delay-1">
+          <div class="icon">🌟</div>
+          <h4>Meaningful Social Impact</h4>
+          <p>Every hour you give helps strengthen schools, health programs, and sustainable systems.</p>
+        </article>
+        <article class="reason-card reveal reveal-delay-2">
+          <div class="icon">🧭</div>
+          <h4>Skill Development</h4>
+          <p>Gain leadership, project management, and community outreach experience with guided support.</p>
+        </article>
+        <article class="reason-card reveal reveal-delay-3">
+          <div class="icon">🤝</div>
+          <h4>Networking & Teamwork</h4>
+          <p>Work alongside caring colleagues, mentors, and local partners to build stronger connections.</p>
+        </article>
+        <article class="reason-card reveal reveal-delay-1">
+          <div class="icon">🌱</div>
+          <h4>Community Engagement</h4>
+          <p>Join campaigns that energize communities and create long-term, sustainable change.</p>
+        </article>
+        <article class="reason-card reveal reveal-delay-2">
+          <div class="icon">💡</div>
+          <h4>Personal Growth</h4>
+          <p>Develop confidence, empathy, and a sense of purpose through meaningful action.</p>
+        </article>
+        <article class="reason-card reveal reveal-delay-3">
+          <div class="icon">🏅</div>
+          <h4>Impact Recognition</h4>
+          <p>Celebrate every milestone with stories, progress reports, and a shared vision for tomorrow.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="section-inner">
+      <div class="cta-block reveal">
+        <h2>Together We Can Build a Better Tomorrow</h2>
+        <p>
+          Support InAmigos Foundation by volunteering, donating, partnering, and spreading awareness so that every community can thrive.
+        </p>
+        <div class="cta-grid">
+          <a href="#join" class="cta-primary">Volunteer Now</a>
+          <a href="#" class="cta-secondary">Donate Today</a>
+          <a href="#" class="cta-secondary">Partner With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-inner reveal">
+      <div class="footer-brand">
+        <strong>InAmigos Foundation</strong>
+        <p>Building collective movements for education, health, animal welfare, and environmental stewardship.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Quick Links</strong>
+        <a href="#about">About</a>
+        <a href="#initiatives">Initiatives</a>
+        <a href="#stories">Stories</a>
+        <a href="#join">Join Us</a>
+      </div>
+      <div class="footer-contact">
+        <strong>Contact</strong>
+        <a href="mailto:support@inamigosfoundation.org.in">support@inamigosfoundation.org.in</a>
+        <a href="tel:+916267309902">+91 626 730 9902</a>
+        <span>Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur. Chhattisgarh Pin-Code: 495555</span>
+        <div class="social-list">
+          <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/inamigos/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+          <a href="mailto:support@inamigosfoundation.org.in" target="_blank" rel="noopener"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-hashtags reveal reveal-delay-2">
+      <span>#InAmigos</span>
+      <span>#SocialImpact</span>
+      <span>#VolunteerForChange</span>
+      <span>#UnitingMindsForChange</span>
+    </div>
+    <p class="copyright reveal reveal-delay-3">© 2026 InAmigos Foundation. All rights reserved.</p>
+  </footer>
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    const counters = document.querySelectorAll('[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const target = +element.dataset.target;
+        const duration = 1800;
+        let current = 0;
+        const increment = Math.max(1, Math.floor(target / (duration / 24)));
+        const step = () => {
+          current = Math.min(target, current + increment);
+          element.textContent = current.toLocaleString();
+          if (current < target) requestAnimationFrame(step);
+        };
+        step();
+        counterObserver.unobserve(element);
+      });
+    }, { threshold: 0.35 });
+    counters.forEach(counter => counterObserver.observe(counter));
+  </script>
+</body>
+</html>
