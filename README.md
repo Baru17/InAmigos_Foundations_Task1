@@ -1,0 +1,1 @@
+Developed a responsive NGO Awareness Webpage for InAmigos Foundation using HTML, CSS, and JavaScript to promote social awareness, highlight community initiatives, and encourage volunteer participation for creating a positive impact on society.
